@@ -1,0 +1,52 @@
+[
+  {
+    "source": "github_issues",
+    "url": "https://github.com/actions/runner/issues/2347",
+    "title": "Feature request: support job-level allow-failure in GitHub Actions",
+    "category": "devops",
+    "engagement": 1468,
+    "comments": 190,
+    "summary": "Platform engineers want a YAML linter and check-run policy layer so flaky matrix jobs do not block PR merges without hiding regressions behind continue-on-error.",
+    "tags": ["github actions", "ci/cd", "yaml", "linter"]
+  },
+  {
+    "source": "github_issues",
+    "url": "https://github.com/hashicorp/terraform/issues/2253",
+    "title": "Feature request: inverse targeting (--exclude) for Terraform plans",
+    "category": "devops",
+    "engagement": 1541,
+    "comments": 240,
+    "summary": "SRE teams need a dependency-graph CLI and CI guardrail to destroy or apply stacks while protecting RDS and VPC ancestors.",
+    "tags": ["terraform", "opentofu", "cli", "guardrail"]
+  },
+  {
+    "source": "wordpress_org",
+    "url": "https://wordpress.org/plugins/contact-form-7/",
+    "title": "Contact Form 7 WCAG 2.2 accessibility and ARIA error-handling plugin",
+    "category": "wordpress",
+    "engagement": 420,
+    "comments": 85,
+    "summary": "WordPress agencies need focus-to-first-invalid-field, clickable ARIA error summaries, and optional default CSS disable.",
+    "tags": ["wordpress", "plugin", "accessibility", "audit"]
+  },
+  {
+    "source": "hacker_news",
+    "url": "https://news.ycombinator.com/item?id=41000001",
+    "title": "Ask HN: lightweight SQLite schema diff & migration linter for CI?",
+    "category": "cli",
+    "engagement": 185,
+    "comments": 64,
+    "summary": "Developers running SQLite in production want a zero-dependency CLI migration validator and export check in CI/CD.",
+    "tags": ["sqlite", "cli", "linter", "ci/cd"]
+  },
+  {
+    "source": "hacker_news",
+    "url": "https://news.ycombinator.com/item?id=41000002",
+    "title": "Idea: two-sided local dating app and live coaching marketplace",
+    "category": "consumer",
+    "engagement": 12,
+    "comments": 3,
+    "summary": "A social network and two-sided marketplace with live coaching sessions.",
+    "tags": ["social network", "marketplace"]
+  }
+]

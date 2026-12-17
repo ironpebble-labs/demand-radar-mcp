@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "demand-radar-mcp"
+version = "1.0.0"
+description = "Zero-dependency local micro-app demand pipeline, SQLite opportunity scorer, and STDIO MCP server for AI coding agents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "IronPebble Labs", email = "support@ironpebblelabs.com" }]
+keywords = ["mcp", "mcp-server", "indie-hacker", "micro-saas", "demand-research", "sqlite", "ai-agents"]
+
+[project.urls]
+Homepage = "https://ironpebblelabs.com/p/demand-radar-mcp"
+Repository = "https://github.com/ironpebble-labs/demand-radar-mcp"
+
+[project.scripts]
+demand-radar = "demand_radar:main"
+demand-radar-mcp = "mcp_server:main"
+
+[tool.setuptools]
+py-modules = ["demand_radar", "mcp_server"]

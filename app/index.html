@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>DemandRadar Studio — Offline Micro-App Opportunity Scorer</title>
+<style>
+  :root { --bg:#070A10; --panel:#111827; --border:#1F2937; --fg:#F9FAFB; --muted:#9CA3AF; --accent:#3B82F6; --ok:#10B981; --warn:#F59E0B; --err:#EF4444; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--fg); padding:24px; line-height:1.5; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:1.65rem; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:1fr 1.25fr; gap:18px; }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  label { display:block; font-size:0.84rem; color:var(--muted); font-weight:600; margin-bottom:6px; }
+  textarea, input { width:100%; background:#0B1220; color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:10px; font-family:ui-monospace,SFMono-Regular,monospace; font-size:0.83rem; }
+  textarea { min-height:240px; resize:vertical; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; }
+  button.sec { background:#1F2937; color:#E5E7EB; }
+  table { width:100%; border-collapse:collapse; font-size:0.85rem; margin-top:10px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.75rem; }
+  .p-ok { background:rgba(16,185,129,.18); color:#34D399; }
+  .p-mid { background:rgba(245,158,11,.18); color:#FBBF24; }
+  .p-low { background:rgba(239,68,68,.18); color:#F87171; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DemandRadar Opportunity Studio</h1>
+  <p class="sub">100% client-side deterministic micro-app demand scorer (0–100). Mirrors <code>demand_radar.py</code> scoring with zero network calls.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <button class="sec" type="button" id="presetBtn">Load Sample Signals</button>
+        <button type="button" id="scoreBtn">Score &amp; Rank</button>
+      </div>
+      <label for="jsonIn">Signals JSON Array</label>
+      <textarea id="jsonIn"></textarea>
+    </div>
+    <div class="card">
+      <label>Ranked Micro-App Shortlist</label>
+      <table>
+        <thead><tr><th>Score</th><th>Category</th><th>Signal</th><th>Breakdown</th></tr></thead>
+        <tbody id="outBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+const PAIN = ["feature request","workaround","missing","support","exclude","allow-failure","cli","plugin","linter","validator","export","migrate","automation","guardrail","accessibility","webhook","template","backup","audit","converter"];
+const SELF = ["github actions","terraform","opentofu","wordpress","vscode","chrome extension","cli","mcp","docker","postgres","sqlite","kubernetes","ci/cd","yaml","json","csv","markdown","playwright"];
+const PENALTY = ["social network","marketplace","two-sided","dating app","crypto exchange","hardware","physical shipping","live coaching"];
+
+const SAMPLE = [
+  { source: "github_issues", title: "Feature request: inverse targeting (--exclude) for Terraform plans", category: "devops", engagement: 1541, comments: 240, summary: "Dependency-graph CLI and CI guardrail for Terraform/OpenTofu.", tags: ["terraform","cli","guardrail"] },
+  { source: "wordpress_org", title: "Contact Form 7 WCAG 2.2 accessibility & ARIA error-handling plugin", category: "wordpress", engagement: 420, comments: 85, summary: "Focus routing and ARIA summaries for WordPress agencies.", tags: ["wordpress","plugin","accessibility"] },
+  { source: "hacker_news", title: "Ask HN: lightweight SQLite schema diff & migration linter for CI?", category: "cli", engagement: 185, comments: 64, summary: "Zero-dep CLI migration validator for SQLite in CI/CD.", tags: ["sqlite","cli","linter"] },
+  { source: "hacker_news", title: "Idea: two-sided local dating app and live coaching marketplace", category: "consumer", engagement: 12, comments: 3, summary: "Social network and two-sided marketplace with live coaching.", tags: ["social network","marketplace"] }
+];
+
+function scoreSignal(sig) {
+  const txt = `${sig.title || ""} ${sig.summary || ""} ${(sig.tags || []).join(" ")}`.toLowerCase();
+  const raw = Math.max(0, Number(sig.engagement || 0)) + Math.max(0, Number(sig.comments || 0)) * 2;
+  const eng = raw > 0 ? Math.min(30, Math.round(Math.log1p(raw) * 4.5)) : 4;
+  const clar = Math.min(25, 8 + PAIN.filter(k => txt.includes(k)).length * 4);
+  const dist = Math.min(25, 7 + SELF.filter(k => txt.includes(k)).length * 5);
+  let scope = Math.max(0, 18 - PENALTY.filter(k => txt.includes(k)).length * 8);
+  if ((sig.title || "").length >= 18) scope = Math.min(20, scope + 2);
+  const total = Math.max(0, Math.min(100, eng + clar + dist + scope));
+  return { total, eng, clar, dist, scope };
+}
+
+function render() {
+  const tbody = document.getElementById("outBody");
+  tbody.replaceChildren();
+  try {
+    const arr = JSON.parse(document.getElementById("jsonIn").value);
+    const scored = arr.map(s => ({ s, r: scoreSignal(s) })).sort((a, b) => b.r.total - a.r.total);
+    for (const { s, r } of scored) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td");
+      const pill = document.createElement("span");
+      pill.className = "pill " + (r.total >= 70 ? "p-ok" : r.total >= 50 ? "p-mid" : "p-low");
+      pill.textContent = `${r.total}/100`;
+      td1.appendChild(pill);
+
+      const td2 = document.createElement("td");
+      td2.textContent = s.category || "general";
+      const td3 = document.createElement("td");
+      td3.textContent = s.title || "";
+      const td4 = document.createElement("td");
+      td4.textContent = `E:${r.eng} C:${r.clar} D:${r.dist} S:${r.scope}`;
+      tr.append(td1, td2, td3, td4);
+      tbody.appendChild(tr);
+    }
+  } catch (err) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 4;
+    td.textContent = "Invalid JSON: " + err.message;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
+}
+
+document.getElementById("presetBtn").addEventListener("click", () => {
+  document.getElementById("jsonIn").value = JSON.stringify(SAMPLE, null, 2);
+  render();
+});
+document.getElementById("scoreBtn").addEventListener("click", render);
+document.getElementById("jsonIn").value = JSON.stringify(SAMPLE, null, 2);
+render();
+</script>
+</body>
+</html>
