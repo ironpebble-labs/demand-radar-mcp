@@ -42,3 +42,23 @@ Want 6-source automated ingestion (GitHub, Hacker News, WordPress.org, PyPI, npm
 
 ## License
 MIT License — see [`LICENSE`](LICENSE). Support: `support@ironpebblelabs.com`.
+
+<!-- AVE-MKT-README-START -->
+## Turn the DemandRadar README into a routing hub across local STDIO, Apify, MCP directories and the product page
+
+## Three ways to use DemandRadar
+
+DemandRadar is a local micro-app demand pipeline and MCP server for coding agents. Pick the route that fits your setup:
+
+| Route | What it is | Where |
+|---|---|---|
+| **Local (STDIO MCP)** | Run the SQLite demand pipeline on your machine and connect it to your coding agent over STDIO | Full walkthrough: [How to Build a Local SQLite Micro-App Demand Pipeline & STDIO MCP Server](https://dev.to/ironpebblelabs/how-to-build-a-local-sqlite-micro-app-demand-pipeline-stdio-mcp-server-for-your-coding-agent-2d53) |
+| **Hosted (Apify Actor)** | The live DemandRadar MCP Actor on the Apify Store (pay-per-event) | [apify.com/ironpebblelabs/demand-radar-mcp](https://apify.com/ironpebblelabs/demand-radar-mcp) |
+| **Packaged ($19)** | The ready-to-run DemandRadar MCP package from the IronPebble Labs storefront | [ironpebblelabs.com/p/demand-radar-mcp](https://ironpebblelabs.com/p/demand-radar-mcp?utm_source=github&utm_medium=readme&utm_campaign=demand_radar_mcp) |
+
+### Agent discovery
+
+- Official MCP Registry: `com.ironpebblelabs/storefront`
+- Storefront MCP endpoint: `https://ironpebblelabs.com/mcp`
+- Machine-readable index: [llms.txt](https://ironpebblelabs.com/
+<!-- AVE-MKT-README-END -->
