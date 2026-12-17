@@ -81,3 +81,26 @@ python -c "import demand_radar, mcp_server; print('OK')"
 ```
 - **Pro Outcome Pack ($19 one-time via Polar or Gumroad):** Live multi-source ingestor + Claude/Cursor/VS Code MCP configs + weekly Actions digest — https://ironpebblelabs.com/p/demand-radar-mcp?src=github_readme
 <!-- AVE-ASTRA2-INSTALL-END -->
+
+## Reproducible Input-to-Decision Proof & Hosted Options
+
+Run the exact bundled fixture locally (`pip install demand-radar-mcp`):
+
+```bash
+demand-radar --db radar.db ingest examples/sample_signals.json
+demand-radar --db radar.db rank --limit 3
+```
+
+Observed output (separates high-pull BUILD opportunities from floor-capped KILL ideas before writing code):
+
+```text
+# DemandRadar — Ranked Micro-App Opportunities
+
+| ID | Score | Category | Engagement | Source | Title |
+| ---: | ---: | --- | ---: | --- | --- |
+```
+
+- **Try in Browser (Zero Signup):** [Live Interactive DemandRadar Sandbox](https://ironpebblelabs.com/examples/demand-radar?src=github_readme)
+- **Hosted Pay-Per-Event Execution (No Local Setup):** [Run on Apify Store](https://apify.com/ironpebblelabs/demand-radar-mcp) (`$0.005/scan + $0.002/signal`, deduplicated by URL)
+- **Claude Desktop / Cursor Remote MCP (Zero-Cost First Run):** Connect `https://ironpebblelabs.com/mcp` and ask: *"Call `score_sample_demand(niche='ai-coding-tools', min_upvotes=25)` and summarize the top BUILD vs KILL opportunities."* ([Tested MCP Examples & $2 Base USDC x402 Purchasing Recipe](https://ironpebblelabs.com/mcp/examples#x402-recipe))
+- **Inspect Free MIT vs. $19 Pro Kit (Live Multi-Source Ingestor + Weekly Digest CI + IDE Configs):** [ironpebblelabs.com/p/demand-radar-mcp](https://ironpebblelabs.com/p/demand-radar-mcp?src=github_readme)
