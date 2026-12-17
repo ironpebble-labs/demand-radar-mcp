@@ -62,3 +62,20 @@ DemandRadar is a local micro-app demand pipeline and MCP server for coding agent
 - Storefront MCP endpoint: `https://ironpebblelabs.com/mcp`
 - Machine-readable index: [llms.txt](https://ironpebblelabs.com/
 <!-- AVE-MKT-README-END -->
+
+<!-- AVE-ASTRA2-INSTALL-START -->
+## Verified 1-Command Install & Live Browser Sandbox
+
+- **Try live in browser (zero signup):** https://ironpebblelabs.com/examples/demand-radar?src=github_readme
+- **2-minute chaptered walkthrough:** https://youtu.be/11seVU9x8aE
+- **Install verified v1.0.0 MIT wheel:**
+```bash
+uv pip install https://github.com/ironpebble-labs/demand-radar-mcp/releases/download/v1.0.0/demand_radar_mcp-1.0.0-py3-none-any.whl
+python -c "import demand_radar, mcp_server; print('OK')"
+```
+- **Zero-cost MCP first call (`POST https://ironpebblelabs.com/mcp`):**
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"score_sample_demand","arguments":{"niche":"ai-coding-tools","min_upvotes":25}}}
+```
+- **Pro Outcome Pack ($19 one-time via Polar or Gumroad):** Live multi-source ingestor + Claude/Cursor/VS Code MCP configs + weekly Actions digest — https://ironpebblelabs.com/p/demand-radar-mcp?src=github_readme
+<!-- AVE-ASTRA2-INSTALL-END -->
