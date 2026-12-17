@@ -1,5 +1,7 @@
 # DemandRadar MCP — Local Micro-App Demand Pipeline & MCP Server
 
+**Install from PyPI:** pip install demand-radar-mcp (or uvx demand-radar-mcp) — [PyPI Package](https://pypi.org/project/demand-radar-mcp/)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3b82f6.svg)](pyproject.toml)
 [![MCP STDIO](https://img.shields.io/badge/MCP-STDIO%20JSON--RPC%202.0-10b981.svg)](mcp_server.py)
